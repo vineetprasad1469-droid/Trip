@@ -1,10 +1,11 @@
 import React, { useRef } from 'react'
 import AtlasCard from './AtlasCard'
 import { data } from '../assets/data'
+import Container from './Container'
 
 const SeeMoreCard = () => {
   return (
-    <div className='bg-[#faf7f2] w-60 sm:w-72 h-72 rounded-2xl shadow-md shadow-black/30 relative overflow-hidden flex items-center justify-center cursor-pointer hover:bg-[#f5f0e8] transition-colors flex-shrink-0'>
+    <div className='bg-[#faf7f2] w-64 sm:w-72 md:w-80 h-72 rounded-2xl shadow-md shadow-black/30 relative overflow-hidden flex items-center justify-center cursor-pointer hover:bg-[#f5f0e8] transition-colors flex-shrink-0'>
       <div className='text-center'>
         <p className='text-2xl font-bold text-black'>See More</p>
         <p className='text-sm text-gray-500 mt-2'>Explore all destinations →</p>
@@ -81,7 +82,7 @@ const AtlasSection = () => {
   const row4 = data.slice(45, 60)
 
   return (
-    <div className='w-full px-4 md:px-10 lg:px-20 mt-5 py-5 relative z-0'>
+    <Container className='mt-5 py-5 relative z-0'>
       <div className='flex justify-center'>
         <p className='text-3xl font-semibold gap-2 mb-5'>Explore the Atlas</p>
       </div>
@@ -92,7 +93,7 @@ const AtlasSection = () => {
         <ScrollRow items={row3} />
         <ScrollRow items={row4} reverse={true} />
       </div>
-    </div>
+    </Container>
   )
 }
 
