@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "remixicon/fonts/remixicon.css";
+
+@keyframes dropdownIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* WATER RIPPLE EFFECT */
+
+.ripple-surface {
+    position: relative;
+    isolation: isolate;
+}
+
+.ripple-surface::after {
+    content: "";
+    position: absolute;
+
+    left: var(--ripple-x, 50%);
+    top: var(--ripple-y, 50%);
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            rgba(255, 255, 255, 0.65) 0%,
+            rgba(255, 255, 255, 0.25) 45%,
+            transparent 75%);
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transform: translate(-50%, -50%) scale(0);
+}
+
+.ripple-surface:active::after {
+    animation: waterRipple 650ms ease-out;
+}
+
+@keyframes waterRipple {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.9;
+    }
+
+    60% {
+        opacity: 0.45;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(18);
+        opacity: 0;
+    }
+}
+
+/* CUSTOM SCROLLBAR FOR LOCATION SUGGESTIONS */
+.suggestions-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.suggestions-scroll::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.suggestions-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.suggestions-scroll::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* HIDE SCROLLBAR FOR CAROUSEL ROWS */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
