@@ -90,7 +90,7 @@ const AtlasSection = () => {
   const row4 = data.slice(45, 60)
 
   return (
-    <div className='w-full px-20 mt-5 py-5 relative z-0'>
+    <div className='w-full px-4 md:px-10 lg:px-20 mt-5 py-5 relative z-0'>
       <div className='flex justify-center'>
         <p className='text-3xl font-semibold gap-2 mb-5'>Explore the Atlas</p>
       </div>

@@ -33,11 +33,11 @@ const Navbar = () => {
       <div className='relative z-20 w-full h-full flex flex-col'>
 
         {/* navbar */}
-        <nav className=" w-full max-w-7xl mx-auto z-20 flex items-center justify-between px-6 py-7 object-center  ">
+        <nav className=" w-full max-w-7xl mx-auto z-20 flex items-center justify-between px-4 sm:px-6 py-4 sm:py-7 object-center  ">
           <ul>
-            <li><h1 className="text-xl  font-bold tracking-wide">Trip Around Atlas</h1></li>
+            <li><h1 className="text-xl sm:text-2xl font-bold tracking-wide">Trip Around Atlas</h1></li>
           </ul>
-          <ul className="flex items-center gap-12">
+          <ul className="flex flex-wrap items-center gap-4 sm:gap-12">
             <li><a href='#' className='hover:text-cyan-200 focus:text-cyan-200 transition-colors'>Home</a></li>
             <li><a href='#' className='hover:text-cyan-200 focus:text-cyan-200 transition-colors'>Booking</a></li>
             <li><a href='#' className='hover:text-cyan-200 focus:text-cyan-200 transition-colors'>Servies</a></li>
@@ -63,7 +63,7 @@ const Navbar = () => {
         </nav>
 
         {/* hero content */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 pb-20">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-5 pb-8 sm:pb-20">
           <p className="text-cyan-200 text-sm md:text-base font-semibold uppercase tracking-[4px] mb-4">
             Explore The World
           </p>

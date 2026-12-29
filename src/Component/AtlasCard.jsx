@@ -17,7 +17,7 @@ const AtlasCard = ({
   }
 
   return (
-    <div className='bg-[#faf7f2] w-full h-72 rounded-2xl shadow-md shadow-black/30 relative overflow-hidden group'>
+    <div className='bg-[#faf7f2] w-60 sm:w-72 h-72 rounded-2xl shadow-md shadow-black/30 relative overflow-hidden group'>
 
       {/* //image */}
 
