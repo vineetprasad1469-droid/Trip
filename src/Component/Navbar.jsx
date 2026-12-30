@@ -1,118 +1,364 @@
-import React, { useState, useRef } from 'react'
+
+import React, { useState, useRef, useEffect } from "react";
 import Searchbar from "./Searchbar";
 import watervideo from "../assets/waterbg.mp4";
 
 const Navbar = () => {
-  const [isPlaying, setIsPlaying] = useState(false)
-  const videoRef = useRef(null)
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const videoRef = useRef(null);
 
-  const toggleVideo = () => {
-    if (isPlaying) {
-      videoRef.current.pause()
-    } else {
-      videoRef.current.play()
+  const navLinks = [
+    { name: "Home", href: "#home" },
+    { name: "Booking", href: "#booking" },
+    { name: "Services", href: "#services" },
+    { name: "Newsletter", href: "#newsletter" },
+    { name: "Experience", href: "#experience" },
+    { name: "Contacts", href: "#contacts" },
+  ];
+
+  const toggleVideo = async () => {
+    if (!videoRef.current) return;
+
+    try {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        await videoRef.current.play();
+      }
+
+      setIsPlaying(!isPlaying);
+    } catch (error) {
+      console.error("Video playback error:", error);
     }
-    setIsPlaying(!isPlaying)
-  }
+  };
+
+  // Close mobile menu with Escape
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   return (
+    <section
+      id="home"
+      className="
+        hero-section isolate w-full
+    min-h-svh
+        flex flex-col
 
-    <div className="w-full h-screen overflow-visible text-white relative flex flex-col">
+        text-white
+      "
+    >
 
-      {/* background */}
-      <div className='absolute inset-0 overflow-hidden z-0'>
-        <video ref={videoRef} loop muted className=" h-full w-full  object-center object-cover">
+      {/* BACKGROUND VIDEO */}
+      <div className="absolute inset-0 -z-20 overflow-hidden">
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover object-center"
+        >
           <source src={watervideo} type="video/mp4" />
         </video>
       </div>
 
-      {/* dark overlay */}
-      <div className='absolute inset-0 bg-black/60 z-1'></div>
+      {/* DARK OVERLAY */}
+      <div className="absolute inset-0 -z-10 bg-black/55" />
 
-      {/* main content */}
-      <div className='relative z-20 w-full h-full flex flex-col'>
+      {/* NAVBAR */}
+      <nav className="
+        relative z-40
+        w-full max-w-7xl mx-auto
+        px-4 sm:px-6 lg:px-8
+        py-5 sm:py-6
+        flex items-center justify-between
+      ">
 
-        {/* navbar */}
-        <nav className=" w-full max-w-7xl mx-auto z-20 flex items-center justify-between px-4 sm:px-6 py-4 sm:py-7 object-center  ">
-          <ul>
-            <li><h1 className="text-xl sm:text-2xl font-bold tracking-wide">Trip Around Atlas</h1></li>
-          </ul>
-          <ul className="flex flex-wrap items-center gap-4 sm:gap-12">
-            <li><a href='#' className='hover:text-cyan-200 focus:text-cyan-200 transition-colors'>Home</a></li>
-            <li><a href='#' className='hover:text-cyan-200 focus:text-cyan-200 transition-colors'>Booking</a></li>
-            <li><a href='#' className='hover:text-cyan-200 focus:text-cyan-200 transition-colors'>Servies</a></li>
-            <li><a href='#' className='hover:text-cyan-200 focus:text-cyan-200 transition-colors'>Newsletter</a></li>
-            <li><a href='#' className='hover:text-cyan-200 focus:text-cyan-200 transition-colors'>Experience</a></li>
-            <li><a href='#' className='hover:text-cyan-200 focus:text-cyan-200 transition-colors'>Contacts</a></li>
-          </ul> 
-          {/* icon */}
-          <ul className='flex items-center justify-between gap-6 text-white'>
-            <li><button className=''>
-              <svg fill='white' viewBox="0 0 640 640" width="24px">
-                <path d="M64 160C64 142.3 78.3 128 96 128L480 128C497.7 128 512 142.3 512 160C512 177.7 497.7 192 480 192L96 192C78.3 192 64 177.7 64 160zM128 320C128 302.3 142.3 288 160 288L544 288C561.7 288 576 302.3 576 320C576 337.7 561.7 352 544 352L160 352C142.3 352 128 337.7 128 320zM512 480C512 497.7 497.7 512 480 512L96 512C78.3 512 64 497.7 64 480C64 462.3 78.3 448 96 448L480 448C497.7 448 512 462.3 512 480z"/>
-              </svg>
-            </button></li>
-            <li>
-              <button className=''>
-                <svg fill='white' viewBox="0 0 640 640" width="24px">
-                  <path d="M240 192C240 147.8 275.8 112 320 112C364.2 112 400 147.8 400 192C400 236.2 364.2 272 320 272C275.8 272 240 236.2 240 192zM448 192C448 121.3 390.7 64 320 64C249.3 64 192 121.3 192 192C192 262.7 249.3 320 320 320C390.7 320 448 262.7 448 192zM144 544C144 473.3 201.3 416 272 416L368 416C438.7 416 496 473.3 496 544L496 552C496 565.3 506.7 576 520 576C533.3 576 544 565.3 544 552L544 544C544 446.8 465.2 368 368 368L272 368C174.8 368 96 446.8 96 544L96 552C96 565.3 106.7 576 120 576C133.3 576 144 565.3 144 552L144 544z"/>
-                </svg>
-              </button>
-            </li>
-          </ul>
-        </nav>
-
-        {/* hero content */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-5 pb-8 sm:pb-20">
-          <p className="text-cyan-200 text-sm md:text-base font-semibold uppercase tracking-[4px] mb-4">
-            Explore The World
-          </p>
-
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold
-                 tracking-tight drop-shadow-lg mb-5">
-            Your Journey, Your Story.
-          </h1>
-
-          <p className="max-w-2xl text-white/90 text-base md:text-xl
-                leading-relaxed mb-8">
-            Discover breathtaking destinations, unforgettable experiences
-            and adventures waiting for you.
-          </p>
-
-          <p className="max-w-2xl text-white/90 text-base md:text-xl
-                leading-relaxed mb-8">
-            Select Booking in the top menu to reserve, or search below to explore.
-          </p>
-          
-        </div>
-        
-        {/* Searchbar */}
-        <div className='w-full absolute bottom-10 flex justify-center px-5 mt-8 z-10'>
-          <div className='w-full max-w-5xl'>
-            <Searchbar />
-          </div>
-        </div>
-
-        {/* play/pause button */}
-        <button
-          onClick={toggleVideo}
-          className="absolute bottom-6 right-6 z-30 w-12 h-12 rounded-full flex items-center justify-center text-white hover:bg-white/10 transition-colors"
-          aria-label={isPlaying ? 'Pause video' : 'Play video'}
+        {/* BRAND */}
+        <a
+          href="#home"
+          className="
+            shrink-0
+            text-lg sm:text-xl lg:text-2xl
+            font-bold tracking-wide
+          "
         >
-          {isPlaying ? (
-            <svg fill="none" stroke="white" strokeWidth="4" viewBox="0 0 24 24" width="24" height="24">
-              <rect x="6" y="4" width="4" height="16" />
-              <rect x="14" y="4" width="4" height="16" />
-            </svg>
-          ) : (
-            <svg fill="none" stroke="white" strokeWidth="5" viewBox="0 0 24 24" width="24" height="24">
-              <polygon points="5,3 19,12 5,21" />
-            </svg>
-          )}
-        </button>
-      </div>
-    </div>
-  )
-}
+          Trip Around Atlas
+        </a>
 
-export default Navbar
+        {/* DESKTOP NAVIGATION */}
+        <ul className="
+          hidden lg:flex
+          items-center
+          gap-4 xl:gap-7
+          text-sm xl:text-base
+          font-medium
+        ">
+          {navLinks.map((link) => (
+            <li key={link.name}>
+              <a
+                href={link.href}
+                className="
+                  whitespace-nowrap
+                  hover:text-cyan-200
+                  transition-colors
+                "
+              >
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* RIGHT SIDE ICONS */}
+        <div className="flex items-center gap-4 sm:gap-5">
+
+          {/* MOBILE AND TABLET MENU */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="
+              lg:hidden
+              w-10 h-10
+              flex items-center justify-center
+              rounded-full
+              hover:bg-white/10
+              transition-colors
+            "
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? (
+              <svg
+                viewBox="0 0 24 24"
+                width="27"
+                height="27"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg
+                viewBox="0 0 24 24"
+                width="27"
+                height="27"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            )}
+          </button>
+
+          {/* PROFILE ICON */}
+          <button
+            type="button"
+            aria-label="Profile"
+            className="
+              w-10 h-10
+              flex items-center justify-center
+              rounded-full
+              hover:bg-white/10
+              transition-colors
+            "
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="25"
+              height="25"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 21c0-4 3-7 7-7s7 3 7 7" />
+            </svg>
+          </button>
+
+        </div>
+
+        {/* MOBILE / TABLET DROPDOWN */}
+        {menuOpen && (
+          <>
+            <button
+              type="button"
+              aria-label="Close menu"
+              className="fixed inset-0 z-40 bg-black/30 lg:hidden"
+              onClick={() => setMenuOpen(false)}
+            />
+
+            <div className="
+              absolute top-full
+              left-4 right-4 sm:left-auto sm:right-6
+              z-50
+              lg:hidden
+              rounded-2xl
+              border border-white/20
+              bg-[#102D35]/95
+              backdrop-blur-xl
+              shadow-2xl
+              p-3
+              animate-[dropdownIn_200ms_ease-out]
+            ">
+              <ul className="flex flex-col">
+                {navLinks.map((link) => (
+                  <li key={link.name}>
+                    <a
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="
+                        block
+                        px-4 py-3
+                        rounded-xl
+                        text-sm sm:text-base
+                        hover:bg-white/10
+                        hover:text-cyan-200
+                        transition-colors
+                      "
+                    >
+                      {link.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </>
+        )}
+
+      </nav>
+
+      {/* HERO CONTENT */}
+      <div className="
+        relative z-10
+        flex-1
+        w-full max-w-6xl mx-auto
+        flex flex-col
+        justify-center items-center
+        text-center
+        px-4 sm:px-6
+        pt-10 sm:pt-12
+        pb-5
+      ">
+
+        <p className="
+          text-cyan-200
+          text-xs sm:text-sm md:text-base
+          font-semibold uppercase
+          tracking-[2px] sm:tracking-[4px]
+          mb-4
+        ">
+          Explore The World
+        </p>
+
+        <h1 className="
+          text-3xl sm:text-4xl md:text-6xl lg:text-7xl
+          font-bold
+          leading-tight
+          tracking-tight
+          drop-shadow-lg
+          mb-5
+          max-w-5xl
+        ">
+          Your Journey, Your Story.
+        </h1>
+
+        <p className="
+          max-w-2xl
+          text-sm sm:text-base md:text-xl
+          leading-relaxed
+          text-white/90
+          mb-3
+        ">
+          Discover breathtaking destinations, unforgettable experiences
+          and adventures waiting for you.
+        </p>
+
+        <p className="
+          hidden sm:block
+          max-w-2xl
+          text-sm md:text-base
+          text-white/80
+          leading-relaxed
+        ">
+          Select Booking in the top menu to reserve, or search below to explore.
+        </p>
+
+      </div>
+
+      {/* SEARCH BAR */}
+      <div className="
+        relative z-30
+        w-full max-w-6xl
+        mx-auto
+        px-4 sm:px-6
+        pb-10 sm:pb-12
+      ">
+        <Searchbar />
+      </div>
+
+      {/* VIDEO PLAY / PAUSE */}
+      <button
+        type="button"
+        onClick={toggleVideo}
+        className="
+          absolute bottom-3 right-3 sm:bottom-5 sm:right-5
+          z-30
+          w-10 h-10 sm:w-12 sm:h-12
+          rounded-full
+          flex items-center justify-center
+          text-white
+          hover:bg-white/10
+          transition-colors
+        "
+        aria-label={isPlaying ? "Pause video" : "Play video"}
+      >
+        {isPlaying ? (
+          <svg
+            fill="none"
+            stroke="white"
+            strokeWidth="3"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+          >
+            <rect x="6" y="4" width="4" height="16" />
+            <rect x="14" y="4" width="4" height="16" />
+          </svg>
+        ) : (
+          <svg
+            fill="none"
+            stroke="white"
+            strokeWidth="3"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+          >
+            <polygon points="5,3 19,12 5,21" />
+          </svg>
+        )}
+      </button>
+
+    </section>
+  );
+};
+
+export default Navbar;

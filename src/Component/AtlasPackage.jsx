@@ -19,7 +19,7 @@ const AtlasPackage = ({
     <div className="bg-[#faf7f2] w-full rounded-2xl overflow-hidden shadow-md shadow-black/20 group hover:shadow-xl transition-all duration-300">
 
       {/* Package Image */}
-      <div className="relative h-52 overflow-hidden">
+      <div className="relative h-44 sm:h-52 overflow-hidden">
 
         <img
           src={image_src}
@@ -38,10 +38,10 @@ const AtlasPackage = ({
       </div>
 
       {/* Package Content */}
-      <div className="p-5">
+      <div className="p-4 sm:p-5">
 
         {/* Title and Description */}
-        <h2 className="text-xl font-bold text-[#252525]">
+        <h2 className="text-lg sm:text-xl font-bold text-[#252525]">
           {title}
         </h2>
 

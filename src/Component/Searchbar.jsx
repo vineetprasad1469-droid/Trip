@@ -492,37 +492,45 @@ const SearchBar = () => {
   `;
 
   const dropdownClass = `
-    absolute top-full left-0 mt-3 z-50
-    w-[min(90vw,350px)]
-    bg-white text-gray-800
-    rounded-2xl shadow-2xl
-    border border-gray-100 p-4
+    absolute top-full left-1/2 -translate-x-1/2 mt-3 z-[100]
+  w-[calc(100vw-2rem)] max-w-[350px]
+  max-h-[70vh] overflow-y-auto
+  bg-white text-gray-800
+  rounded-2xl shadow-2xl
+  border border-gray-100 p-4
   `;
 
   return (
-    <div ref={searchbarRef} className="sticky top-0 z-50 w-full px-2 md:px-4 py-3">
+    <div ref={searchbarRef} className="relative z-50 w-full min-w-0 px-0 py-2">
 
       <form
         id="trip-search-form"
         name="trip-search-form"
         onSubmit={handleSearch}
         className="
-          mx-auto w-[96%] max-w-6xl
-          grid grid-cols-1
-          md:grid-cols-[1.2fr_1.3fr_1fr_1.2fr_auto]
-          items-center gap-2
-          p-3 md:px-4 md:py-4
-          rounded-2xl
-          border border-white/30
-          shadow-xl
-          transition-all duration-300
+          mx-auto w-full max-w-6xl min-w-0
+  grid grid-cols-1
+  sm:grid-cols-2
+  xl:grid-cols-[1.2fr_1.3fr_1fr_1.2fr_auto]
+  items-stretch xl:items-center
+  gap-2
+  p-3 sm:p-4
+  rounded-2xl
+  border border-white/30
+  shadow-xl
+  bg-black/15
+  transition-all duration-300
         "
       >
 
         {/* LOCATION */}
 
         <div
-          className={`${fieldClass} md:border-r md:border-r-white/40 relative`}
+          className={`
+    ${fieldClass}
+    md:border-r md:border-r-white/40
+    ${activeDropdown === "location" ? "z-200" : "z-0"}
+  `}
           onPointerDown={handleRipple}
         >
 
@@ -689,7 +697,11 @@ const SearchBar = () => {
         {/* DATE */}
 
         <div
-          className={`${fieldClass} md:border-r md:border-r-white/40`}
+          className={`
+    ${fieldClass}
+    md:border-r md:border-r-white/40
+    ${activeDropdown === "date" ? "z-200" : "z-0"}
+  `}
           onPointerDown={handleRipple}
         >
 
@@ -716,11 +728,14 @@ const SearchBar = () => {
 
           {activeDropdown === "date" && (
             <div className="
-              absolute top-full left-0 mt-3 z-50
-              w-[min(95vw,720px)]
-              bg-white text-gray-800
-              rounded-2xl shadow-2xl
-              border border-gray-100 p-5
+              absolute top-full left-1/2 -translate-x-1/2 mt-3
+      z-9999
+      w-[calc(100vw-2rem)] max-w-180
+      max-h-[75vh] overflow-y-auto
+      bg-white text-gray-800
+      rounded-2xl shadow-2xl
+      border border-gray-100
+      p-4 sm:p-5
             ">
 
               {/* MANUAL DATE INPUT */}
@@ -805,9 +820,12 @@ const SearchBar = () => {
 
               {/* TWO MONTHS */}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {renderCalendar(0)}
-                {renderCalendar(1)}
+
+                <div className="hidden lg:block">
+                  {renderCalendar(1)}
+                </div>
               </div>
 
               {/* DATE ACTIONS */}
@@ -855,7 +873,9 @@ const SearchBar = () => {
         {/* PEOPLE */}
 
         <div
-          className={`${fieldClass} md:border-r md:border-r-white/40`}
+          className={`${fieldClass}
+  md:border-r md:border-r-white/40
+  ${activeDropdown === "people" ? "z-200" : "z-0"}`}
           onPointerDown={handleRipple}
         >
 
@@ -965,8 +985,11 @@ const SearchBar = () => {
         {/* TRANSPORT */}
 
         <div
-          className={fieldClass}
-          onPointerDown={handleRipple}
+          className={`
+    ${fieldClass}
+    ${activeDropdown === "transport" ? "z-200" : "z-0"}
+  `}
+  onPointerDown={handleRipple}
         >
 
           <button
@@ -1043,27 +1066,32 @@ const SearchBar = () => {
 
         {/* TRANSPARENT SEARCH BUTTON */}
 
-        <div className="flex justify-center md:justify-end">
+        {/* RESPONSIVE SEARCH BUTTON */}
+
+        <div className="
+  col-span-full xl:col-span-1
+  flex justify-center xl:justify-end
+">
 
           <button
             type="submit"
             onPointerDown={handleRipple}
             aria-label="Search trips"
             className="
-              ripple-surface
-              flex items-center justify-center
-              w-12 h-12 rounded-full
-              bg-transparent
-              border border-white/60
-              text-white
-              hover:bg-white/20
-              hover:border-white
-              hover:scale-110
-              hover:shadow-lg
-              active:scale-95
-              transition-all duration-300
-              cursor-pointer
-            "
+      ripple-surface
+      flex items-center justify-center gap-2
+      w-full h-12
+      sm:w-full
+      xl:w-12 xl:h-12
+      rounded-xl xl:rounded-full
+      bg-orange-500 xl:bg-transparent
+      border border-orange-500 xl:border-white/60
+      text-white
+      hover:bg-orange-600 xl:hover:bg-white/20
+      hover:border-orange-600 xl:hover:border-white
+      transition-all duration-300
+      cursor-pointer
+    "
           >
 
             <svg
@@ -1072,7 +1100,7 @@ const SearchBar = () => {
               viewBox="0 0 24 24"
               strokeWidth="2"
               stroke="currentColor"
-              className="w-6 h-6"
+              className="w-5 h-5"
             >
               <circle cx="11" cy="11" r="7" />
               <path
@@ -1082,7 +1110,12 @@ const SearchBar = () => {
               />
             </svg>
 
+            <span className="xl:hidden font-semibold text-sm">
+              Search Trips
+            </span>
+
           </button>
+
         </div>
 
       </form>

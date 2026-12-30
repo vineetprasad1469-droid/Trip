@@ -1,88 +1,162 @@
+
 @import "tailwindcss";
 @import "remixicon/fonts/remixicon.css";
 
-@keyframes dropdownIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
+/* =================================
+   GLOBAL FOUNDATION
+================================= */
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
+html {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  scroll-behavior: smooth;
+}
 
-/* WATER RIPPLE EFFECT */
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Images and media */
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* Form elements */
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Text wrapping */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  overflow-wrap: break-word;
+}
+
+/* =================================
+   DROPDOWN ANIMATION
+================================= */
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   WATER RIPPLE EFFECT
+================================= */
 
 .ripple-surface {
-    position: relative;
-    isolation: isolate;
+  position: relative;
+  isolation: isolate;
 }
 
 .ripple-surface::after {
-    content: "";
-    position: absolute;
+  content: "";
+  position: absolute;
+  left: var(--ripple-x, 50%);
+  top: var(--ripple-y, 50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
 
-    left: var(--ripple-x, 50%);
-    top: var(--ripple-y, 50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.25) 45%,
+    transparent 75%
+  );
 
-    width: 12px;
-    height: 12px;
-
-    border-radius: 50%;
-    background: radial-gradient(circle,
-            rgba(255, 255, 255, 0.65) 0%,
-            rgba(255, 255, 255, 0.25) 45%,
-            transparent 75%);
-
-    opacity: 0;
-    pointer-events: none;
-    z-index: 0;
-    transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-50%, -50%) scale(0);
 }
 
 .ripple-surface:active::after {
-    animation: waterRipple 650ms ease-out;
+  animation: waterRipple 650ms ease-out;
 }
 
 @keyframes waterRipple {
-    0% {
-        transform: translate(-50%, -50%) scale(0);
-        opacity: 0.9;
-    }
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.9;
+  }
 
-    60% {
-        opacity: 0.45;
-    }
+  60% {
+    opacity: 0.45;
+  }
 
-    100% {
-        transform: translate(-50%, -50%) scale(18);
-        opacity: 0;
-    }
+  100% {
+    transform: translate(-50%, -50%) scale(18);
+    opacity: 0;
+  }
 }
 
-/* CUSTOM SCROLLBAR FOR LOCATION SUGGESTIONS */
+/* =================================
+   LOCATION SUGGESTIONS SCROLLBAR
+================================= */
+
 .suggestions-scroll::-webkit-scrollbar {
-    width: 6px;
+  width: 6px;
 }
 
 .suggestions-scroll::-webkit-scrollbar-track {
-    background: #f1f5f9;
-    border-radius: 4px;
+  background: #f1f5f9;
+  border-radius: 4px;
 }
 
 .suggestions-scroll::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 4px;
+  background: #cbd5e1;
+  border-radius: 4px;
 }
 
 .suggestions-scroll::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
+  background: #94a3b8;
 }
 
-/* RESPONSIVE DESIGN SYSTEM UTILITIES */
+/* =================================
+   RESPONSIVE UTILITIES
+================================= */
 
 .section-padding {
   padding-top: 2rem;
@@ -124,4 +198,48 @@
     padding-left: 2rem;
     padding-right: 2rem;
   }
+}
+
+/* =================================
+   ATLAS CAROUSEL SCROLLBAR
+================================= */
+
+.atlas-scroll-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.atlas-scroll-track::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+
+/* =================================
+   PACKAGE MOBILE CAROUSEL
+================================= */
+
+.package-scroll-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.package-scroll-track::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* HERO RESPONSIVE HEIGHT */
+
+.hero-section {
+ min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  z-index: 10;
 }
