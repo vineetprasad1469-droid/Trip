@@ -24,6 +24,9 @@ const Navbar = () => {
       if (isPlaying) {
         videoRef.current.pause();
       } else {
+        if (videoRef.current.ended) {
+          videoRef.current.currentTime = 0;
+        }
         await videoRef.current.play();
       }
 
@@ -64,10 +67,9 @@ const Navbar = () => {
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <video
           ref={videoRef}
-          autoPlay
-          loop
           muted
           playsInline
+          onEnded={() => setIsPlaying(false)}
           className="w-full h-full object-cover object-center"
         >
           <source src={watervideo} type="video/mp4" />

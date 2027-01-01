@@ -162,11 +162,11 @@ const AtlasSection = () => {
 
         <ScrollRow items={row1} />
 
-        <ScrollRow items={row2} />
+        <ScrollRow items={row2} reverse="true" />
 
         <ScrollRow items={row3} />
 
-        <ScrollRow items={row4} />
+        <ScrollRow items={row4} reverse="true" />
 
       </div>
 
