@@ -1,5 +1,6 @@
 
 import React, { useState, useRef, useEffect } from "react";
+import Logo from "./Logo";
 import Searchbar from "./Searchbar";
 import watervideo from "../assets/waterbg.mp4";
 
@@ -8,14 +9,19 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const videoRef = useRef(null);
 
+  // Replace "#" with each page path when the pages are ready
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "Booking", href: "#booking" },
-    { name: "Services", href: "#services" },
-    { name: "Newsletter", href: "#newsletter" },
-    { name: "Experience", href: "#experience" },
-    { name: "Contacts", href: "#contacts" },
+    { name: "Home", href: "/" },
+    { name: "Booking", href: "#" },
+    { name: "Services", href: "#" },
+    { name: "Newsletter", href: "#" },
+    { name: "Experience", href: "#" },
+    { name: "Contacts", href: "#" },
   ];
+
+  const holdLink = (event) => {
+    if (event.currentTarget.getAttribute("href") === "#") event.preventDefault();
+  };
 
   const toggleVideo = async () => {
     if (!videoRef.current) return;
@@ -30,7 +36,6 @@ const Navbar = () => {
         await videoRef.current.play();
       }
 
-      setIsPlaying(!isPlaying);
     } catch (error) {
       console.error("Video playback error:", error);
     }
@@ -68,20 +73,23 @@ const Navbar = () => {
         <video
           ref={videoRef}
           muted
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
           playsInline
           onEnded={() => setIsPlaying(false)}
-          className="w-full h-full object-cover object-center"
+          preload="metadata"
+          className="hero-zoom w-full h-full object-cover object-center"
         >
           <source src={watervideo} type="video/mp4" />
         </video>
       </div>
 
       {/* DARK OVERLAY */}
-      <div className="absolute inset-0 -z-10 bg-black/55" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-b from-[#0A2233]/80 via-[#0A2233]/40 to-[#0A2233]/85" />
 
       {/* NAVBAR */}
       <nav className="
-        relative z-40
+        enter relative z-40
         w-full max-w-7xl mx-auto
         px-4 sm:px-6 lg:px-8
         py-5 sm:py-6
@@ -92,12 +100,13 @@ const Navbar = () => {
         <a
           href="#home"
           className="
-            shrink-0
+            flex items-center gap-2 min-w-0 font-display
             text-lg sm:text-xl lg:text-2xl
             font-bold tracking-wide
           "
         >
-          Trip Around Atlas
+          <Logo className="w-9 h-9 sm:w-11 sm:h-11 shrink-0" />
+          <span className="whitespace-nowrap text-base min-[380px]:text-lg sm:text-2xl">Trip Around Atlas</span>
         </a>
 
         {/* DESKTOP NAVIGATION */}
@@ -112,9 +121,10 @@ const Navbar = () => {
             <li key={link.name}>
               <a
                 href={link.href}
+                onClick={holdLink}
                 className="
                   whitespace-nowrap
-                  hover:text-cyan-200
+                  nav-link hover:text-[#C9A66B]
                   transition-colors
                 "
               >
@@ -226,14 +236,14 @@ const Navbar = () => {
                   <li key={link.name}>
                     <a
                       href={link.href}
-                      onClick={() => setMenuOpen(false)}
+                      onClick={(event) => { holdLink(event); setMenuOpen(false); }}
                       className="
                         block
                         px-4 py-3
                         rounded-xl
                         text-sm sm:text-base
                         hover:bg-white/10
-                        hover:text-cyan-200
+                        hover:text-[#E3C58F]
                         transition-colors
                       "
                     >
@@ -262,7 +272,7 @@ const Navbar = () => {
       ">
 
         <p className="
-          text-cyan-200
+          text-[#E3C58F]
           text-xs sm:text-sm md:text-base
           font-semibold uppercase
           tracking-[2px] sm:tracking-[4px]
@@ -273,18 +283,22 @@ const Navbar = () => {
 
         <h1 className="
           text-3xl sm:text-4xl md:text-6xl lg:text-7xl
-          font-bold
+          font-display font-semibold
           leading-tight
           tracking-tight
           drop-shadow-lg
           mb-5
           max-w-5xl
         ">
-          Your Journey, Your Story.
+          {"Your Journey, Your Story.".split(" ").map((word, i) => (
+            <span key={word} className="word" style={{ animationDelay: `${2.3 + i * 0.15}s` }}>
+              {word}
+            </span>
+          ))}
         </h1>
 
         <p className="
-          max-w-2xl
+          enter enter-late max-w-2xl
           text-sm sm:text-base md:text-xl
           leading-relaxed
           text-white/90
@@ -294,21 +308,24 @@ const Navbar = () => {
           and adventures waiting for you.
         </p>
 
-        <p className="
-          hidden sm:block
-          max-w-2xl
-          text-sm md:text-base
-          text-white/80
-          leading-relaxed
-        ">
-          Select Booking in the top menu to reserve, or search below to explore.
-        </p>
+        <div className="enter enter-late mt-5 flex flex-wrap justify-center gap-3">
+          <a href="#services" className="cta rounded-full bg-[#C9A66B] px-7 py-3.5 font-semibold text-[#0A2233]">
+            Explore Packages →
+          </a>
+          <a href="#booking" className="rounded-full border border-white/60 px-7 py-3.5 font-semibold hover:bg-white/15 transition-colors">
+            Plan My Trip
+          </a>
+        </div>
+        <ul className="enter enter-last mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs sm:text-sm text-white/85">
+          <li>✓ Starting prices shown upfront</li>
+          <li>✓ Inclusions listed on every package</li>
+        </ul>
 
       </div>
 
       {/* SEARCH BAR */}
-      <div className="
-        relative z-30
+      <div id="booking" className="
+        enter enter-last relative z-30
         w-full max-w-6xl
         mx-auto
         px-4 sm:px-6

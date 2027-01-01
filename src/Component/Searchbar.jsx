@@ -475,7 +475,7 @@ const SearchBar = () => {
     ripple-surface relative min-w-0
     rounded-xl px-3 py-3
     border border-transparent
-    hover:border-white/90
+    hover:border-[#C9A66B]/80
     hover:bg-white/10
     hover:shadow-lg
     transition-all duration-300
@@ -518,7 +518,7 @@ const SearchBar = () => {
   rounded-2xl
   border border-white/30
   shadow-xl
-  bg-black/15
+  bg-[#0A2233]/45 backdrop-blur-md
   transition-all duration-300
         "
       >
@@ -535,7 +535,7 @@ const SearchBar = () => {
         >
 
           <h3 className={headingClass}>
-            <span>📍</span> Location
+            <i className="ri-map-pin-2-line text-lg text-[#E3C58F]" aria-hidden="true"></i> Location
           </h3>
 
           <input
@@ -715,7 +715,7 @@ const SearchBar = () => {
             className="w-full text-left cursor-pointer"
           >
             <h3 className={headingClass}>
-              <span>📅</span> Date
+              <i className="ri-calendar-2-line text-lg text-[#E3C58F]" aria-hidden="true"></i> Date
             </h3>
 
             <p className={descriptionClass}>
@@ -889,7 +889,7 @@ const SearchBar = () => {
             className="w-full text-left cursor-pointer"
           >
             <h3 className={headingClass}>
-              <span>👥</span> People
+              <i className="ri-group-line text-lg text-[#E3C58F]" aria-hidden="true"></i> People
             </h3>
 
             <p className={descriptionClass}>
@@ -1002,7 +1002,7 @@ const SearchBar = () => {
             className="w-full text-left cursor-pointer"
           >
             <h3 className={headingClass}>
-              <span>🚘</span> Transport
+              <i className="ri-car-line text-lg text-[#E3C58F]" aria-hidden="true"></i> Transport
             </h3>
 
             <p className={descriptionClass}>
@@ -1084,11 +1084,10 @@ const SearchBar = () => {
       sm:w-full
       xl:w-12 xl:h-12
       rounded-xl xl:rounded-full
-      bg-orange-500 xl:bg-transparent
-      border border-orange-500 xl:border-white/60
-      text-white
-      hover:bg-orange-600 xl:hover:bg-white/20
-      hover:border-orange-600 xl:hover:border-white
+      bg-[#C9A66B] text-[#0A2233]
+      border border-[#C9A66B]
+      hover:bg-[#DFBD83] hover:scale-105
+      
       transition-all duration-300
       cursor-pointer
     "

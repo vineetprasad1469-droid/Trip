@@ -17,19 +17,20 @@ const AtlasCard = ({
   }
 
   return (
-    <div className='bg-[#faf7f2] w-[78vw] max-w-[320px] sm:w-72 md:w-80 shrink-0 h-72 rounded-2xl shadow-md shadow-black/30 relative overflow-hidden group'>
+    <div className='bg-[#faf7f2] w-full h-72 rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] relative overflow-hidden group transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_32px_rgba(0,0,0,0.10)]'>
 
       {/* //image */}
 
-      <div className="relative">
+      <div className="relative overflow-hidden">
         <img
           src={image_src}
           alt={image_alt}
-          className="w-full h-48 object-cover rounded-t-2xl"
+          className="w-full h-48 object-cover rounded-t-2xl transition-transform duration-700 group-hover:scale-110"
+          loading="lazy"
         />
 
         {/* black decorative overlay */}
-        <div className='absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent rounded-t-2xl' />
+        <div className='absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent transition duration-700 group-hover:scale-110 group-hover:from-black/85' />
 
         {/* continent label on top */}
         <div className='absolute top-3 left-4'>
@@ -88,8 +89,8 @@ const AtlasCard = ({
       {/* //place location , price (bottom) */}
 
       <div className='absolute bottom-3 left-4 right-4 flex items-end justify-between'>
-        <div className='text-black'>
-          <p className='text-lg font-semibold'>{place}, {country}</p>
+        <div className='text-black min-w-0'>
+          <p className='truncate text-sm font-semibold text-[#0A2233]'>Discover {country}</p>
         </div>
 
         <div className='text-left'>

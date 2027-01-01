@@ -7,12 +7,11 @@ import Container from './Container';
 const SeeMoreCard = () => {
   return (
     <div className="
-      w-[78vw] max-w-[320px]
-      sm:w-72 md:w-80
-      h-72 shrink-0
+      w-full
+      h-72
       rounded-2xl
       bg-[#faf7f2]
-      shadow-md shadow-black/30
+      shadow-[0_8px_24px_rgba(0,0,0,0.06)]
       flex items-center justify-center
       cursor-pointer
     ">
@@ -52,7 +51,7 @@ const ScrollRow = ({ items }) => {
   };
 
   return (
-    <div className="relative w-full min-w-0">
+    <div className="relative w-full min-w-0 sm:px-12">
 
       {/* LEFT ARROW: DESKTOP AND TABLET */}
       <button
@@ -64,7 +63,7 @@ const ScrollRow = ({ items }) => {
           w-10 h-10
           rounded-full
           bg-white/90
-          shadow-md
+          shadow-[0_4px_16px_rgba(0,0,0,0.10)]
           text-black text-2xl
           items-center justify-center
           hover:bg-white
@@ -84,7 +83,6 @@ const ScrollRow = ({ items }) => {
           w-full min-w-0
           overflow-x-auto overflow-y-hidden
           py-3
-          px-0 sm:px-12
           snap-x snap-mandatory
           scroll-smooth
         "
@@ -93,7 +91,7 @@ const ScrollRow = ({ items }) => {
           <div
             key={item.id}
             data-atlas-card
-            className="shrink-0 snap-start"
+            className="shrink-0 snap-start basis-[85%] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-3rem)/4)]"
           >
             <AtlasCard
               image_src={item.image_src}
@@ -107,7 +105,7 @@ const ScrollRow = ({ items }) => {
           </div>
         ))}
 
-        <div className="shrink-0 snap-start">
+        <div className="shrink-0 snap-start basis-[85%] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-3rem)/4)]">
           <SeeMoreCard />
         </div>
       </div>
@@ -122,7 +120,7 @@ const ScrollRow = ({ items }) => {
           w-10 h-10
           rounded-full
           bg-white/90
-          shadow-md
+          shadow-[0_4px_16px_rgba(0,0,0,0.10)]
           text-black text-2xl
           items-center justify-center
           hover:bg-white

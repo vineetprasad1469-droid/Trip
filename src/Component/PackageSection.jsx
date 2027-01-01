@@ -1,5 +1,6 @@
 
-import React from "react";
+import React, { useRef, useState } from "react";
+import { motion } from "motion/react";
 import AtlasPackage from "./AtlasPackage";
 import packageData from "../assets/packagedata.js";
 
@@ -23,8 +24,12 @@ const PackageScrollRow = ({ packages, handleViewDetails }) => {
 
 const PackageSection = () => {
 
+  const [selected, setSelected] = useState(null);
+  const dialogRef = useRef(null);
+
   const handleViewDetails = (pkg) => {
-    console.log("Selected Package:", pkg);
+    setSelected(pkg);
+    dialogRef.current?.showModal();
   };
 
   // Divide packages into two rows
@@ -71,15 +76,38 @@ const PackageSection = () => {
       <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
 
         {packageData.map((pkg) => (
-          <AtlasPackage
+          <motion.div
             key={pkg.id}
-            {...pkg}
-            onViewDetails={() => handleViewDetails(pkg)}
-          />
+            className="flex"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -8 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+          >
+            <AtlasPackage {...pkg} onViewDetails={() => handleViewDetails(pkg)} />
+          </motion.div>
         ))}
 
       </div>
 
+      <dialog ref={dialogRef} aria-labelledby="package-title" className="m-auto w-[90vw] max-w-md rounded-2xl p-6 text-[#252525] backdrop:bg-black/60">
+        {selected && (
+          <>
+            <h2 id="package-title" className="text-2xl font-bold">{selected.title}</h2>
+            <p className="mt-2 text-gray-600">{selected.description}</p>
+            <p className="mt-3 text-sm">{selected.duration} · {selected.groupSize}</p>
+            <ul className="mt-3 space-y-1 text-sm">
+              {selected.services?.map((item) => <li key={item}>✓ {item}</li>)}
+            </ul>
+            <p className="mt-4 text-xl font-bold">₹{Number(selected.price).toLocaleString("en-IN")} <span className="text-sm font-normal">{selected.priceLabel}</span></p>
+            <form method="dialog" className="mt-5 flex justify-end gap-3">
+              <button className="rounded-xl border px-4 py-2">Close</button>
+              <a href="#contacts" onClick={() => dialogRef.current.close()} className="rounded-xl bg-[#0A2233] px-4 py-2 text-white">Contact us</a>
+            </form>
+          </>
+        )}
+      </dialog>
     </section>
   );
 };

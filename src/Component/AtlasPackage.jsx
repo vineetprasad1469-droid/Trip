@@ -16,7 +16,7 @@ const AtlasPackage = ({
   onViewDetails,
 }) => {
   return (
-    <div className="bg-[#faf7f2] w-full rounded-2xl overflow-hidden shadow-md shadow-black/20 group hover:shadow-xl transition-all duration-300">
+    <div className="bg-[#faf7f2] w-full flex flex-col rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.06)] group hover:shadow-[0_14px_32px_rgba(0,0,0,0.10)] transition-all duration-300">
 
       {/* Package Image */}
       <div className="relative h-44 sm:h-52 overflow-hidden">
@@ -38,7 +38,7 @@ const AtlasPackage = ({
       </div>
 
       {/* Package Content */}
-      <div className="p-4 sm:p-5">
+      <div className="p-4 sm:p-5 flex flex-1 flex-col">
 
         {/* Title and Description */}
         <h2 className="text-lg sm:text-xl font-bold text-[#252525]">
@@ -84,7 +84,7 @@ const AtlasPackage = ({
         </div>
 
         {/* Price and Button */}
-        <div className="border-t border-gray-200 mt-5 pt-4 flex items-center justify-between gap-3">
+        <div className="border-t border-gray-200 mt-auto pt-4 flex items-center justify-between gap-3">
 
           <div>
             <p className="text-xs text-gray-500">Starting from</p>
@@ -100,7 +100,7 @@ const AtlasPackage = ({
 
           <button
             onClick={onViewDetails}
-            className="bg-[#252525] text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#b58b55] transition-colors duration-300"
+            className="cta bg-[#0A2233] text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#b58b55] transition-colors duration-300"
           >
             {buttonText}
           </button>

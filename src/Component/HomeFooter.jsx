@@ -17,7 +17,7 @@ const HomeFooter = () => {
     <footer className="bg-[#171c22] text-white">
 
       {/* Newsletter Section */}
-      <div className="border-b border-white/10">
+      <div id="newsletter" className="border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 md:px-10 py-12">
 
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
